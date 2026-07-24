@@ -1,0 +1,96 @@
+:root {
+    --bg-color: #121214;
+    --card-bg: #202024;
+    --primary: #8257e5;
+    --text: #e1e1e6;
+    --occupied: #c73e3e;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto 20px auto;
+    border-bottom: 1px solid #323238;
+    padding-bottom: 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #323238;
+}
+
+.hidden { display: none; }
+
+.grid-numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #121214;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+.numero {
+    background: #29292e;
+    border: 1px solid #323238;
+    color: var(--text);
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.numero:hover { border-color: var(--primary); }
+.numero.selecionado { background: var(--primary); }
+.numero.ocupado { 
+    background: var(--occupied); 
+    cursor: not-allowed; 
+    opacity: 0.6; 
+}
+
+.resumo-compra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #121214;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #323238;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { filter: brightness(1.2); }
+.btn-sorteio { background: #04d361; width: 100%; font-size: 1.2em; padding: 15px; }
+.btn-comprar { background: #04d361; }

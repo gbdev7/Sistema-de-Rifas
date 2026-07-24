@@ -1,0 +1,24 @@
+# --- Segurança e Configurações Locais ---
+# Bloqueia o arquivo com a senha real do seu banco de dados local
+conexao.php
+
+# --- Dependências e Build (Se houver) ---
+# Caso existam pastas de dependências do Node/React ou Composer
+node_modules/
+vendor/
+.env
+.env.local
+
+# --- Arquivos do Sistema Operacional ---
+# Arquivos inúteis que o Windows e o Mac criam sozinhos nas pastas
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Arquivos do Editor de Código ---
+# Configurações locais do VS Code ou outros editores
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj

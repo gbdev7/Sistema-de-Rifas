@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso - Sistema de Rifa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 450px; margin-top: 100px;">
+        <!-- TELA DE LOGIN -->
+        <div id="box-login" class="card">
+            <h2>🔐 Entrar no Sistema</h2>
+            <div style="margin-bottom: 15px;">
+                <label>E-mail:</label><br>
+                <input type="email" id="login-email" placeholder="Seu e-mail" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Senha:</label><br>
+                <input type="password" id="login-senha" placeholder="Sua senha" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <button onclick="fazerLogin()" style="width: 100%; padding: 12px; background: #04d361; margin-bottom: 15px;">Acessar</button>
+            <p style="text-align: center; font-size: 0.9em;">Não tem conta? <a href="#" onclick="alternarTelas(true)" style="color: #8257e5; font-weight: bold; text-decoration: none;">Cadastre-se aqui</a></p>
+        </div>
+
+        <!-- TELA DE CADASTRO -->
+        <div id="box-cadastro" class="card hidden">
+            <h2>📝 Criar Nova Conta</h2>
+            <div style="margin-bottom: 15px;">
+                <label>Nome Completo:</label><br>
+                <input type="text" id="cad-nome" placeholder="Seu nome" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>CPF:</label><br>
+                <input type="text" id="cad-cpf" placeholder="000.000.000-00" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>E-mail:</label><br>
+                <input type="email" id="cad-email" placeholder="seuemail@exemplo.com" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Senha:</label><br>
+                <input type="password" id="cad-senha" placeholder="Crie uma senha" style="width: 95%; padding: 10px; background: #121214; border: 1px solid #323238; color: white; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <button onclick="cadastrarUsuario()" style="width: 100%; padding: 12px; background: #8257e5; margin-bottom: 15px;">Finalizar Cadastro</button>
+            <p style="text-align: center; font-size: 0.9em;">Já possui conta? <a href="#" onclick="alternarTelas(false)" style="color: #8257e5; font-weight: bold; text-decoration: none;">Faça login</a></p>
+        </div>
+    </div>
+
+    <script>
+        function alternarTelas(mostrarCadastro) {
+            document.getElementById('box-login').classList.toggle('hidden', mostrarCadastro);
+            document.getElementById('box-cadastro').classList.toggle('hidden', !mostrarCadastro);
+        }
+
+        async function fazerLogin() {
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+
+            if(!email || !senha) return alert("Preencha todos os campos!");
+
+            const resposta = await fetch('api.php?acao=login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email, senha })
+            });
+
+            const dados = await resposta.json();
+            if(dados.sucesso) {
+                localStorage.setItem('usuario_logado', JSON.stringify(dados.usuario));
+                window.location.href = 'index.html';
+            } else {
+                alert(dados.mensagem);
+            }
+        }
+
+        async function cadastrarUsuario() {
+            const nome = document.getElementById('cad-nome').value;
+            const cpf = document.getElementById('cad-cpf').value;
+            const email = document.getElementById('cad-email').value;
+            const senha = document.getElementById('cad-senha').value;
+
+            if(!nome || !cpf || !email || !senha) return alert("Preencha todos os campos!");
+
+            const resposta = await fetch('api.php?acao=cadastro', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ nome, cpf, email, senha })
+            });
+
+            const dados = await resposta.json();
+            alert(dados.mensagem);
+            if(dados.sucesso) {
+                alternarTelas(false);
+                document.getElementById('login-email').value = email;
+            }
+        }
+    </script>
+</body>
+</html>
